@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>happy birthday, yusaa! 🐰💙</title>
+<meta name="description" content="a little birthday scrapbook for our bebe gurl bunso">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐰</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#5b9bd5; --blue-d:#3b6ea8; --blue-l:#cfe3f7; --sky:#e7f1fb;
+  --pink:#f6c6d3; --pink-d:#ef8fa8; --yellow:#ffe38a; --mint:#cfe8c4; --lav:#ddd0ef;
+  --ink:#34405c; --paper:#fffdf7;
+  --hand:'Gaegu', 'Comic Sans MS', cursive; --round:'Fredoka', system-ui, sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--round); color:var(--ink); min-height:100vh; overflow-x:hidden;
+  background-color:#dcebf9;
+  background-image:radial-gradient(#ffffff 1.6px, transparent 1.7px);
+  background-size:22px 22px;
+}
+body.locked{overflow:hidden}
+img{display:block;max-width:100%}
+.wrap{max-width:520px;margin:0 auto;padding:28px 16px 80px}
+
+/* ---------- cover ---------- */
+#cover{
+  position:fixed; inset:0; z-index:50; display:grid; place-items:center; padding:24px;
+  background-color:#bcd7f3;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(255,255,255,.55) 0 14px, transparent 14px 28px),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.55) 0 14px, transparent 14px 28px);
+  transition:transform 1s cubic-bezier(.7,0,.3,1), opacity 1s;
+}
+#cover.open{transform:translateY(-105%) rotate(-4deg); opacity:.4; pointer-events:none}
+.cover-book{
+  position:relative; width:min(360px, 88vw); background:var(--paper); border-radius:18px 18px 22px 22px;
+  padding:58px 26px 30px; text-align:center; box-shadow:0 18px 40px rgba(40,70,120,.25), 0 3px 0 #e8dfcf inset;
+}
+.rings{position:absolute; top:-14px; left:22px; right:22px; display:flex; justify-content:space-between}
+.rings i{width:12px; height:34px; border-radius:8px; background:linear-gradient(90deg,#9aa6b8,#f4f6fa 45%,#8f9bb0); box-shadow:0 2px 2px rgba(0,0,0,.2)}
+.cover-book h1{font-family:var(--hand); font-weight:700; font-size:40px; line-height:1; color:var(--blue-d)}
+.cover-book h1 span{display:block; font-size:24px; color:var(--pink-d); margin-top:6px}
+.cover-bunny{width:130px; margin:14px auto 6px; animation:bob 2.6s ease-in-out infinite}
+.btn{
+  font-family:var(--hand); font-weight:700; font-size:24px; color:#fff; background:var(--blue);
+  border:none; border-radius:999px; padding:10px 26px; cursor:pointer; box-shadow:0 4px 0 var(--blue-d);
+  transition:transform .12s, box-shadow .12s;
+}
+.btn:active{transform:translateY(3px); box-shadow:0 1px 0 var(--blue-d)}
+.btn.pink{background:var(--pink-d); box-shadow:0 4px 0 #c96d86}
+.btn.ghost{background:#fff; color:var(--blue-d); box-shadow:0 4px 0 var(--blue-l); border:2px solid var(--blue-l)}
+.btn.small{font-size:19px; padding:7px 18px}
+.cover-note{font-family:var(--hand); font-size:18px; margin-top:12px; opacity:.75}
+
+/* ---------- pages ---------- */
+.page{
+  position:relative; background:var(--paper); border-radius:14px; padding:26px 20px 30px; margin:0 0 46px;
+  box-shadow:0 10px 26px rgba(40,70,120,.16);
+  background-image:linear-gradient(rgba(91,155,213,.10) 1px, transparent 1px), linear-gradient(90deg, rgba(91,155,213,.10) 1px, transparent 1px);
+  background-size:20px 20px;
+}
+.page.lined{background-image:repeating-linear-gradient(transparent 0 33px, rgba(91,155,213,.28) 33px 34px); background-position:0 18px}
+.page:nth-of-type(odd){transform:rotate(-.6deg)}
+.page:nth-of-type(even){transform:rotate(.5deg)}
+.tape{position:absolute; width:96px; height:28px; background:rgba(207,227,247,.85); border-left:2px dashed rgba(255,255,255,.7); border-right:2px dashed rgba(255,255,255,.7); z-index:3}
+.tape.pink{background:rgba(246,198,211,.85)} .tape.yellow{background:rgba(255,227,138,.85)} .tape.mint{background:rgba(207,232,196,.9)}
+.label{
+  display:inline-block; font-family:var(--hand); font-weight:700; font-size:30px; color:#fff; background:var(--blue);
+  padding:2px 16px 4px; transform:rotate(-2deg); box-shadow:3px 3px 0 var(--blue-l); margin-bottom:6px;
+}
+.label.pink{background:var(--pink-d); box-shadow:3px 3px 0 var(--pink)}
+.hand{font-family:var(--hand)}
+.sub{font-family:var(--hand); font-size:20px; opacity:.8; margin-bottom:14px}
+.sticker{position:absolute; pointer-events:none; z-index:4; filter:drop-shadow(0 2px 2px rgba(0,0,0,.12))}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
+@keyframes wiggle{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+@keyframes twinkle{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.25) rotate(20deg)}}
+.wig{animation:wiggle 2.4s ease-in-out infinite} .twk{animation:twinkle 2s ease-in-out infinite}
+
+/* ---------- calendar ---------- */
+.cal-top{display:flex; align-items:flex-end; justify-content:space-between; gap:8px; margin:8px 0 10px}
+.cal-month{font-family:'Fredoka'; font-weight:600; font-size:38px; line-height:1}
+.cal-month small{font-size:22px; font-weight:400; margin-left:4px}
+.cal-owner{font-family:var(--hand); font-size:20px; border-bottom:2px solid var(--ink); padding:0 4px}
+.cal-grid{display:grid; grid-template-columns:repeat(3,1fr); border-top:2px solid var(--ink); position:relative}
+.cal-grid .dname{font-family:'Fredoka'; font-size:17px; text-align:center; padding:6px 0; border-bottom:2px solid var(--ink)}
+.cal-grid .cell{height:150px; border-right:2px solid var(--ink); border-bottom:2px solid var(--ink); position:relative; font-family:var(--hand); font-size:22px; padding:4px 8px; text-align:right}
+.cal-grid .cell:nth-child(3n){border-right:none}
+.cal-grid .cell.bday{background:var(--pink)}
+.cal-grid .cell.bday b{display:inline-grid; place-items:center; width:38px; height:38px; border:3px solid var(--blue); border-radius:50%; font-weight:700}
+.cal-grid .cell.dim{color:#b9c0cc}
+.hero-wrap{position:absolute; left:7%; top:200px; width:52%; z-index:5}
+.hero-photo{width:100%; aspect-ratio:1/1.15; object-fit:cover; object-position:50% 62%; border-radius:46% 54% 50% 50% / 55% 50% 50% 45%; border:7px solid #fff; outline:4px solid var(--blue); box-shadow:0 8px 18px rgba(0,0,0,.18); background:#fff}
+.party-hat{position:absolute; left:50%; top:-66px; width:74px; height:86px; transform:translateX(-30%) rotate(14deg); z-index:6}
+.hb-tag{position:absolute; right:-6px; top:300px; z-index:7; transform:rotate(-4deg); text-align:center}
+.hb-tag span{display:block; font-family:var(--hand); font-weight:700; font-size:27px; background:var(--blue-l); color:var(--ink); padding:0 10px; margin:2px 0; line-height:1.25}
+.hb-tag span:nth-child(2){margin-left:22px; background:var(--blue); color:#fff}
+.doodle-note{position:absolute; font-family:var(--hand); font-size:19px; line-height:1.05; color:#c98a5c; z-index:6; text-align:center}
+
+/* ---------- cake ---------- */
+#cakePage{padding:22px 14px 24px; text-align:center}
+#cakeStage{position:relative; width:100%; aspect-ratio:1/1.02; margin:6px 0 4px; border-radius:12px; touch-action:pan-y}
+#cakeCanvas{width:100%; height:100%; display:block; cursor:grab}
+.status{font-family:var(--hand); font-size:24px; min-height:30px; font-weight:700; color:var(--blue-d)}
+.meter{height:12px; background:#eef3fa; border-radius:99px; overflow:hidden; margin:8px auto 12px; width:80%; border:2px solid var(--blue-l)}
+.meter i{display:block; height:100%; width:0; background:linear-gradient(90deg,var(--blue-l),var(--blue)); transition:width .08s}
+.cake-btns{display:flex; gap:10px; justify-content:center; flex-wrap:wrap}
+.tiny{font-family:var(--hand); font-size:17px; opacity:.7; margin-top:10px}
+.candle-dots{display:flex; gap:8px; justify-content:center; margin-top:4px}
+.candle-dots i{width:14px; height:14px; border-radius:50%; background:var(--yellow); box-shadow:0 0 8px #ffcf5a; transition:all .3s}
+.candle-dots i.out{background:#d8dde6; box-shadow:none}
+
+/* waiting popup */
+#waiting{position:fixed; left:50%; bottom:24px; transform:translate(-50%,160%) rotate(-3deg); z-index:40; width:min(300px,84vw); background:#fff; padding:10px 10px 12px; box-shadow:0 12px 30px rgba(0,0,0,.25); transition:transform .5s cubic-bezier(.2,1.4,.4,1); text-align:center}
+#waiting.show{transform:translate(-50%,0) rotate(-3deg)}
+#waiting img{aspect-ratio:4/3; object-fit:cover; width:100%}
+#waiting p{font-family:var(--hand); font-size:22px; font-weight:700; margin-top:6px}
+#waiting button{position:absolute; top:-12px; right:-12px; width:32px; height:32px; border-radius:50%; border:none; background:var(--pink-d); color:#fff; font-size:18px; cursor:pointer}
+
+/* ---------- letter ---------- */
+.letter{position:relative; font-family:var(--hand); font-size:27px; line-height:34px; padding:4px 6px 0; min-height:220px}
+.letter p{margin-bottom:34px}
+.letter .sign{text-align:right; color:var(--blue-d); font-weight:700}
+.lock{position:absolute; inset:-8px; display:grid; place-items:center; text-align:center; background:rgba(255,253,247,.72); backdrop-filter:blur(7px); -webkit-backdrop-filter:blur(7px); border-radius:10px; z-index:5; font-family:var(--hand); font-size:24px; font-weight:700; color:var(--blue-d); transition:opacity .8s}
+.unlocked .lock{opacity:0; pointer-events:none}
+.typed{white-space:pre-wrap}
+
+/* ---------- polaroids ---------- */
+.grid{columns:2; column-gap:14px; margin-top:8px}
+.pol{break-inside:avoid; background:#fff; padding:8px 8px 6px; margin:0 0 18px; box-shadow:0 5px 14px rgba(40,60,90,.18); position:relative; cursor:zoom-in; transition:transform .25s}
+.pol:hover{transform:rotate(0) scale(1.03)!important}
+.pol img{width:100%; background:#eee}
+.pol figcaption{font-family:var(--hand); font-size:18px; line-height:1.1; text-align:center; padding:6px 2px 2px}
+.pol .tape{width:60px; height:20px; top:-10px; left:50%; margin-left:-30px}
+.pol.wide{column-span:none}
+
+/* burst */
+.burst{width:86%; margin:10px auto 4px; background:#fff; padding:10px 10px 8px; box-shadow:0 8px 20px rgba(40,60,90,.2); transform:rotate(-2deg); position:relative}
+.burst .frames{position:relative; aspect-ratio:4/3; overflow:hidden}
+.burst .frames img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0}
+.burst .frames img.on{opacity:1}
+.burst .flash{position:absolute; inset:0; background:#fff; opacity:0; pointer-events:none}
+.burst .flash.go{animation:flash .35s}
+@keyframes flash{0%{opacity:.8}100%{opacity:0}}
+.burst figcaption{font-family:var(--hand); font-size:22px; text-align:center; padding-top:6px}
+.live{position:absolute; top:18px; left:18px; z-index:2; font:600 11px var(--round); background:rgba(255,255,255,.85); padding:2px 7px; border-radius:99px; letter-spacing:.06em}
+
+/* photobooth */
+.booth{display:flex; gap:16px; align-items:flex-start; justify-content:center; margin-top:10px}
+.machine{width:150px; flex:none; background:var(--blue); border-radius:16px 16px 8px 8px; padding:12px 12px 0; box-shadow:0 6px 0 var(--blue-d); position:relative; text-align:center}
+.machine .sign{font-family:var(--hand); font-weight:700; color:#fff; font-size:22px; background:var(--pink-d); border-radius:8px; padding:2px 0; margin-bottom:10px}
+.machine .curtain{height:90px; border-radius:6px; background:repeating-linear-gradient(90deg,#f39bb3 0 10px,#f6b5c7 10px 20px)}
+.machine .slot{height:12px; background:#24324d; border-radius:4px; margin:12px 8px 0}
+.strip-out{width:112px; height:330px; margin:0 auto; overflow:hidden; position:relative}
+.strip-out img{width:100%; transform:translateY(-102%); transition:transform 3.2s cubic-bezier(.4,0,.2,1) .3s; box-shadow:0 6px 10px rgba(0,0,0,.2); cursor:zoom-in}
+.booth.printed .strip-out img{transform:translateY(0)}
+.booth-note{font-family:var(--hand); font-size:21px; max-width:150px; line-height:1.15; margin-top:8px; text-align:left}
+
+/* finale */
+.finale{text-align:center}
+.finale .big-pol{width:84%; margin:14px auto 10px; background:#fff; padding:10px 10px 6px; box-shadow:0 10px 24px rgba(40,60,90,.22); transform:rotate(1.5deg); position:relative; cursor:zoom-in}
+.finale h2{font-family:var(--hand); font-size:40px; line-height:1; color:var(--blue-d); margin:10px 0 4px}
+.finale p{font-family:var(--hand); font-size:22px}
+
+/* lightbox */
+#lightbox{position:fixed; inset:0; z-index:60; background:rgba(30,45,75,.82); display:none; place-items:center; padding:20px; cursor:zoom-out}
+#lightbox.show{display:grid}
+#lightbox img{max-height:86vh; max-width:94vw; border:8px solid #fff; box-shadow:0 10px 40px rgba(0,0,0,.4)}
+
+#confetti{position:fixed; inset:0; pointer-events:none; z-index:45}
+#mute{position:fixed; top:12px; right:12px; z-index:46; width:44px; height:44px; border-radius:50%; border:none; background:#fff; box-shadow:0 3px 10px rgba(0,0,0,.15); font-size:20px; cursor:pointer; display:none}
+.reveal{opacity:0; transform:translateY(26px); transition:opacity .8s, transform .8s}
+.reveal.in{opacity:1; transform:none}
+.page.reveal.in:nth-of-type(odd){transform:rotate(-.6deg)} .page.reveal.in:nth-of-type(even){transform:rotate(.5deg)}
+footer{text-align:center; font-family:var(--hand); font-size:18px; opacity:.6}
+@media (max-width:380px){ .cal-month{font-size:32px} .hb-tag span{font-size:23px} .cal-grid .cell{height:108px} }
+</style>
+</head>
+<body class="locked">
+
+<!-- COVER -->
+<section id="cover">
+  <div class="cover-book">
+    <div class="rings"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="tape pink" style="top:18px;left:-22px;transform:rotate(-28deg)"></div>
+    <div class="tape" style="bottom:22px;right:-24px;transform:rotate(-24deg)"></div>
+    <h1>yusaa's birthday scrapbook <span>for our bebe gurl bunso ♡</span></h1>
+    <div class="cover-bunny" data-svg="bunny"></div>
+    <button class="btn" id="openBtn">open me ✨</button>
+    <p class="cover-note">(turn your sound on 🎧)</p>
+  </div>
+</section>
+
+<button id="mute" aria-label="sound">🔊</button>
+<canvas id="confetti"></canvas>
+
+<main class="wrap">
+
+  <!-- CALENDAR -->
+  <section class="page reveal" id="calendar">
+    <div class="rings" style="left:30px;right:30px"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="cal-top">
+      <div class="cal-month">November <small>2026</small></div>
+      <div class="cal-owner">yusaa's calendar</div>
+    </div>
+    <div class="cal-grid">
+      <div class="dname">Thursday</div><div class="dname">Friday</div><div class="dname">Saturday</div>
+      <div class="cell">26</div><div class="cell">27</div><div class="cell bday"><b>28</b></div>
+      <div class="cell">29</div><div class="cell">30</div><div class="cell dim">1</div>
+    </div>
+    <div class="hero-wrap">
+      <div class="party-hat" data-svg="hat"></div>
+      <img class="hero-photo zoom" src="img/hero.jpg" alt="Yusaa">
+    </div>
+    <div class="hb-tag"><span>happy birthday</span><span>yusaa! 🐰</span></div>
+    <div class="doodle-note" style="right:22px;top:410px;transform:rotate(-8deg)">our bebe<br>gurl bunso!</div>
+    <div class="doodle-note" style="right:22px;top:212px;color:var(--blue-d);font-size:21px;transform:rotate(6deg)">jillian megan<br>day ♡</div>
+    <div class="sticker wig" data-svg="headphones" style="width:52px;left:44%;bottom:26px"></div>
+    <div class="sticker twk" data-svg="star" style="width:28px;left:14px;bottom:40px"></div>
+    <div class="sticker twk" data-svg="star" style="width:24px;left:36%;top:160px;animation-delay:.6s"></div>
+    <div class="sticker" data-svg="heart" style="width:30px;right:12px;top:140px;transform:rotate(14deg)"></div>
+  </section>
+
+  <!-- CAKE -->
+  <section class="page reveal" id="cakePage">
+    <div class="tape yellow" style="top:-12px;left:30px;transform:rotate(-6deg)"></div>
+    <div class="tape" style="top:-12px;right:30px;transform:rotate(5deg)"></div>
+    <div class="label">make a wish, yusaa!</div>
+    <p class="sub">3 candles, one from each of us. tap the blow button (fast!) or tap each flame 🌬️</p>
+    <div id="cakeStage"><canvas id="cakeCanvas"></canvas></div>
+    <div class="candle-dots" id="dots"><i></i><i></i><i></i></div>
+    <div class="status" id="status">close your eyes, make a wish…</div>
+    <div class="meter"><i id="meterBar"></i></div>
+    <div class="cake-btns">
+      <button class="btn" id="micBtn" style="display:none">🎤 blow with mic</button>
+      <button class="btn" id="tapBtn">blow! 💨</button>
+    </div>
+    <p class="tiny" id="micNote">keep tapping to blow harder, or tap a flame directly.<br>drag to spin the cake 🐰</p>
+    <div class="sticker wig" data-svg="bunny" style="width:62px;left:-10px;top:110px"></div>
+    <div class="sticker twk" data-svg="star" style="width:28px;right:12px;top:150px"></div>
+  </section>
+
+  <!-- LETTER -->
+  <section class="page lined reveal" id="letterPage">
+    <div class="tape pink" style="top:-12px;left:50%;margin-left:-48px;transform:rotate(-3deg)"></div>
+    <div class="label pink">a note for you</div>
+    <div class="letter" id="letter">
+      <div class="lock">🔒 blow out the candles<br>to unlock this page</div>
+      <p class="typed" id="typed"></p>
+      <p class="sign" id="sign" style="opacity:0">— love, mowm & atchi 💙🐰</p>
+    </div>
+    <div class="sticker" data-svg="heart" style="width:36px;right:16px;top:14px;transform:rotate(10deg)"></div>
+  </section>
+
+  <!-- BURST -->
+  <section class="page reveal">
+    <div class="label">3 seconds of us</div>
+    <figure class="burst" id="burst">
+      <span class="live">● LIVE</span>
+      <div class="frames">
+        <img src="img/burst1.jpg" alt="" class="on"><img src="img/burst2.jpg" alt=""><img src="img/burst3.jpg" alt="">
+        <div class="flash"></div>
+      </div>
+      <figcaption>smile → kiss → pout. the full set 💙</figcaption>
+      <div class="tape mint" style="top:-12px;left:-18px;transform:rotate(-30deg)"></div>
+    </figure>
+    <div class="sticker twk" data-svg="star" style="width:26px;right:18px;top:20px"></div>
+  </section>
+
+  <div id="sections"></div>
+
+  <!-- BURST 2 -->
+  <section class="page reveal">
+    <div class="label pink">the trio, live</div>
+    <figure class="burst" id="burst2" style="transform:rotate(2deg)">
+      <span class="live">● LIVE</span>
+      <div class="frames">
+        <img src="img/trio1.jpg" alt="" class="on"><img src="img/trio2.jpg" alt=""><img src="img/trio3.jpg" alt="">
+        <div class="flash"></div>
+      </div>
+      <figcaption>mowm, bunso & atchi. no one blinked (mostly) 💙</figcaption>
+      <div class="tape yellow" style="top:-12px;right:-18px;transform:rotate(30deg)"></div>
+    </figure>
+    <div class="sticker wig" data-svg="bunny" style="width:50px;left:10px;bottom:14px"></div>
+  </section>
+
+  <!-- PHOTOBOOTH -->
+  <section class="page reveal" id="boothPage">
+    <div class="label pink">photobooth corner</div>
+    <p class="sub">wait for it… 📸</p>
+    <div class="booth" id="booth">
+      <div class="machine">
+        <div class="sign">photo booth</div>
+        <div class="curtain"></div>
+        <div class="slot"></div>
+        <div class="strip-out"><img class="zoom" src="img/booth.jpg" alt="photobooth strip"></div>
+      </div>
+      <div class="booth-note">04.07.2025<br><br>the whole crew squeezed in one booth. iconic.<br><br>tap the strip to see it big ✨</div>
+    </div>
+    <div class="sticker wig" data-svg="headphones" style="width:50px;right:18px;bottom:20px"></div>
+  </section>
+
+  <!-- FINALE -->
+  <section class="page finale reveal">
+    <div class="label">same table next year?</div>
+    <figure class="big-pol zoom-wrap">
+      <img class="zoom" src="img/garden-trio.jpg" alt="the three of us">
+      <figcaption class="hand" style="font-size:22px;padding-top:6px">us, always 🤍</figcaption>
+      <div class="tape" style="top:-12px;left:50%;margin-left:-48px"></div>
+    </figure>
+    <h2>happy birthday,<br>yusaa! 🐰💙</h2>
+    <p>we love you, bunso. more cafés, more road trips,<br>more pout selfies. always.</p>
+    <div style="width:110px;margin:12px auto" data-svg="bunny" class="wig"></div>
+    <button class="btn pink small" id="againBtn">blow the candles again 🎂</button>
+  </section>
+
+  <footer>made with love (and too many matcha lattes) · 28.11.2026</footer>
+</main>
+
+<div id="waiting">
+  <button aria-label="close">×</button>
+  <img src="img/crying.jpg" alt="">
+  <p>we're waiting… 😭 blow na!</p>
+</div>
+<div id="lightbox"><img alt=""></div>
+
+<script>
+/* ---------------- SVG doodles (original drawings) ---------------- */
+const SVG = {
+bunny:`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><g stroke="#34405c" stroke-width="2.4" stroke-linecap="round">
+<ellipse cx="37" cy="26" rx="9.5" ry="22" fill="#fff" transform="rotate(-8 37 26)"/><ellipse cx="37" cy="28" rx="4" ry="14" fill="#f6c6d3" stroke="none" transform="rotate(-8 37 28)"/>
+<ellipse cx="63" cy="26" rx="9.5" ry="22" fill="#fff" transform="rotate(8 63 26)"/><ellipse cx="63" cy="28" rx="4" ry="14" fill="#f6c6d3" stroke="none" transform="rotate(8 63 28)"/>
+<ellipse cx="50" cy="64" rx="31" ry="27" fill="#fff"/>
+<path d="M17 62 Q50 14 83 62" fill="none" stroke="#5b9bd5" stroke-width="6"/>
+<rect x="10" y="53" width="13" height="22" rx="6" fill="#5b9bd5"/><rect x="77" y="53" width="13" height="22" rx="6" fill="#5b9bd5"/></g>
+<circle cx="40" cy="63" r="3" fill="#34405c"/><circle cx="60" cy="63" r="3" fill="#34405c"/>
+<ellipse cx="33" cy="71" rx="5" ry="3" fill="#f6a5ba"/><ellipse cx="67" cy="71" rx="5" ry="3" fill="#f6a5ba"/>
+<path d="M45 70 q2.5 3.5 5 0 q2.5 3.5 5 0" fill="none" stroke="#34405c" stroke-width="2" stroke-linecap="round"/></svg>`,
+star:`<svg viewBox="0 0 100 100"><path d="M50 6 L62 37 L95 39 L69 59 L78 92 L50 73 L22 92 L31 59 L5 39 L38 37Z" fill="#ffe38a" stroke="#e8b84a" stroke-width="4" stroke-linejoin="round"/></svg>`,
+heart:`<svg viewBox="0 0 100 100"><path d="M50 88 C10 60 4 34 22 20 C36 10 48 20 50 30 C52 20 64 10 78 20 C96 34 90 60 50 88Z" fill="#f6a5ba" stroke="#ef8fa8" stroke-width="4"/></svg>`,
+headphones:`<svg viewBox="0 0 100 100"><g fill="none" stroke="#3b6ea8" stroke-width="7" stroke-linecap="round"><path d="M18 62 V52 a32 32 0 0 1 64 0 V62"/></g><rect x="8" y="54" width="22" height="34" rx="10" fill="#5b9bd5" stroke="#3b6ea8" stroke-width="4"/><rect x="70" y="54" width="22" height="34" rx="10" fill="#5b9bd5" stroke="#3b6ea8" stroke-width="4"/><path d="M40 30 l4-8 m8 6 l2-9 m6 11 l6-6" stroke="#ef8fa8" stroke-width="3" stroke-linecap="round"/></svg>`,
+hat:`<svg viewBox="0 0 84 96"><defs><pattern id="st" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="12" height="12" fill="#fff"/><rect width="6" height="12" fill="#8ec0ea"/></pattern></defs><path d="M42 10 L76 86 Q42 98 8 86Z" fill="url(#st)" stroke="#5b9bd5" stroke-width="3"/><g fill="#5bb8d9">${Array.from({length:9},(_,i)=>`<circle cx="${10+i*8}" cy="${86+Math.sin(i)*2}" r="5.5"/>`).join('')}</g><circle cx="42" cy="9" r="8" fill="#5bb8d9"/></svg>`
+};
+document.querySelectorAll('[data-svg]').forEach(el=>el.innerHTML=SVG[el.dataset.svg]);
+
+/* ---------------- photo sections ---------------- */
+const SECTIONS=[
+ {title:'coffee dates ☕', color:'', sub:'our natural habitat', photos:[
+  ['amber-cup','main character lighting'],['sip','iced latte supremacy'],['starbucks','frappe & yap sessions'],
+  ['fries','fries for the table, pls 🍟'],['duo-dark','glasses gang 👓'],['cafe-wide','café "work" day (we yapped)'],['counter','candid but make it cute']]},
+ {title:'silly us 🤪', color:'pink', sub:'no thoughts, just faces', photos:[
+  ['tongue','bleh :P'],['sideeye','the side-eye. iconic.'],['silly','what is this face 😭'],['crying','us when bunso grows up'],['pout','pout competition'],['matcha-trio','matcha? matcha. 🍵']]},
+ {title:'road trips 🚗', color:'', sub:'windows down, songs up', photos:[
+  ['shades','too cool for the car 😎'],['car-duo','backseat besties'],['taal','taal view + thumbs up'],['skyranch-solo','posing champ'],['ferris','ferris wheel girl 🎡']]},
+ {title:'the barkada 💙', color:'pink', sub:'guest appearances', photos:[
+  ['hearts','heart hands, full tummies'],['skyranch-group','skyranch nights ✨'],['car-group','the road trip crew'],['mirror','bathroom mirror shoot, as tradition'],['sleepover','sleepover & karaoke 🎤']]},
+ {title:'night outs 🎡', color:'', sub:'city lights & carnival nights', photos:[
+  ['carnival','carnival lights ✨'],['night-pout','the signature pout 😗'],['night-peace','peace out ✌️'],['shades2','sunglasses at night, again 😎'],['shades3','unbothered. moisturized.']]},
+ {title:'airport era ✈️', color:'pink', sub:'off on an adventure', photos:[
+  ['airport-peace','bye bye, see u soon ✌️'],['airport-smile','ready for takeoff'],['airport-look','main character at departures']]},
+ {title:'more yap sessions ☕', color:'', sub:'same us, different café', photos:[
+  ['duo-smile','besties, unbothered'],['duo-bleh','bleh :P (part 2)'],['cafe-crew','the barkada strikes again'],['cafe-crew2','everyone smiling for once'],['blue-pout','backseat pout'],['blue-smile','ok fine, a real smile']]},
+ {title:'waterfall day 💦', color:'pink', sub:'bumpy ride, worth it', photos:[
+  ['jeep1','hold on tight 🚙'],['jeep2','hat & cap squad'],['jeep3','off-road, on vibe'],['falls1','offering snacks to the falls'],['falls2','very cinematic, very wet'],['falls3','soaked & happy 💧']]},
+ {title:'photobooth, round 2 📸', color:'', sub:'we never skip a booth', photos:[
+  ['photoism','strips secured ✅'],['curtain1','the cute one'],['curtain2','the ugly-face one (best one)'],['curtain3','heart hands 🫶'],['curtain4','squished & giggling']]},
+ {title:'chill days 🍗', color:'pink', sub:'no plans, just us', photos:[
+  ['bunnyphone1','bunny phone case, obviously 🐰'],['bunnyphone2','mirror selfie but no mirror'],['jollibee','jollibee feast & karaoke'],['pajamas','pajama gang, peace ✌️']]}
+];
+const tapes=['','pink','yellow','mint'];
+const host=document.getElementById('sections');
+SECTIONS.forEach((s,si)=>{
+  const sec=document.createElement('section'); sec.className='page reveal';
+  sec.innerHTML=`<div class="label ${s.color}">${s.title}</div><p class="sub">${s.sub}</p><div class="grid">${
+    s.photos.map(([f,c],i)=>`<figure class="pol" style="transform:rotate(${((i*37+si*11)%7-3)*0.9}deg)"><div class="tape ${tapes[(i+si)%4]}" style="transform:rotate(${(i%2?4:-5)}deg)"></div><img class="zoom" loading="lazy" src="img/${f}.jpg" alt="${c}"><figcaption>${c}</figcaption></figure>`).join('')
+  }</div>
+  <div class="sticker ${si%2?'wig':'twk'}" data-svg="${['star','heart','headphones','bunny'][si%4]}" style="width:${si%4==3?56:34}px;right:14px;top:16px"></div>`;
+  host.appendChild(sec);
+});
+host.querySelectorAll('[data-svg]').forEach(el=>el.innerHTML=SVG[el.dataset.svg]);
+
+/* ---------------- reveal on scroll ---------------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); if(e.target.id==='boothPage') setTimeout(()=>document.getElementById('booth').classList.add('printed'),400);} }),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* ---------------- lightbox ---------------- */
+const lb=document.getElementById('lightbox');
+document.addEventListener('click',e=>{ const im=e.target.closest('.zoom, .pol img, .pol'); if(!im) return; const img=im.tagName==='IMG'?im:im.querySelector('img'); lb.querySelector('img').src=img.src; lb.classList.add('show'); });
+lb.addEventListener('click',()=>lb.classList.remove('show'));
+
+/* ---------------- bursts ---------------- */
+['#burst','#burst2'].forEach(id=>{ const imgs=[...document.querySelectorAll(id+' .frames img')], fl=document.querySelector(id+' .flash'); let i=0;
+  setInterval(()=>{ imgs[i].classList.remove('on'); i=(i+1)%imgs.length; imgs[i].classList.add('on'); if(i===0){fl.classList.remove('go'); void fl.offsetWidth; fl.classList.add('go');} }, 750); });
+
+/* ---------------- audio (melody + chime) ---------------- */
+window.AC=null; let muted=false;
+const muteBtn=document.getElementById('mute');
+muteBtn.onclick=()=>{ muted=!muted; muteBtn.textContent=muted?'🔇':'🔊'; };
+function ensureAC(){ if(!AC) AC=new (window.AudioContext||window.webkitAudioContext)(); if(AC.state==='suspended') AC.resume(); return AC; }
+function tone(f,t,d,type='triangle',vol=.18){ if(muted) return; const ac=ensureAC(); const o=ac.createOscillator(), g=ac.createGain(); o.type=type; o.frequency.value=f; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(vol,t+.02); g.gain.exponentialRampToValueAtTime(.001,t+d); o.connect(g).connect(ac.destination); o.start(t); o.stop(t+d+.05); }
+window.chime=()=>{ const ac=ensureAC(), t=ac.currentTime; [1318.5,1568,2093].forEach((f,i)=>tone(f,t+i*.07,.5,'sine',.08)); };
+window.puff=()=>{ if(muted) return; const ac=ensureAC(), t=ac.currentTime; const b=ac.createBuffer(1,ac.sampleRate*.3,ac.sampleRate), d=b.getChannelData(0); for(let i=0;i<d.length;i++) d[i]=(Math.random()*2-1)*(1-i/d.length); const s=ac.createBufferSource(); s.buffer=b; const f=ac.createBiquadFilter(); f.type='lowpass'; f.frequency.value=900; const g=ac.createGain(); g.gain.value=.25; s.connect(f).connect(g).connect(ac.destination); s.start(t); };
+window.playBirthday=()=>{ // traditional "Happy Birthday" melody (public domain)
+  const ac=ensureAC(); let t=ac.currentTime+.15; const q=.36;
+  const N={G4:392,A4:440,B4:493.9,C5:523.3,D5:587.3,E5:659.3,F5:698.5,G5:784};
+  const song=[['G4',.75],['G4',.25],['A4',1],['G4',1],['C5',1],['B4',2],['G4',.75],['G4',.25],['A4',1],['G4',1],['D5',1],['C5',2],['G4',.75],['G4',.25],['G5',1],['E5',1],['C5',1],['B4',1],['A4',2],['F5',.75],['F5',.25],['E5',1],['C5',1],['D5',1],['C5',2.5]];
+  song.forEach(([n,d])=>{ tone(N[n],t,d*q*1.1,'triangle',.16); tone(N[n]*2,t,d*q*.6,'sine',.03); t+=d*q; });
+};
+
+/* ---------------- confetti ---------------- */
+const cv=document.getElementById('confetti'), cx=cv.getContext('2d'); let parts=[], cRun=false;
+function sizeC(){ cv.width=innerWidth*devicePixelRatio; cv.height=innerHeight*devicePixelRatio; } sizeC(); addEventListener('resize',sizeC);
+window.confetti=(n=180)=>{ const cols=['#5b9bd5','#8ec0ea','#f6a5ba','#ffe38a','#cfe8c4','#ddd0ef','#ffffff'];
+  for(let i=0;i<n;i++) parts.push({x:innerWidth*(.15+Math.random()*.7), y:innerHeight*.45, vx:(Math.random()-.5)*12, vy:-Math.random()*15-5, r:Math.random()*Math.PI, vr:(Math.random()-.5)*.3, s:6+Math.random()*7, c:cols[i%cols.length], k:Math.random()<.18?'star':(Math.random()<.2?'heart':'rect'), life:0});
+  if(!cRun){cRun=true; requestAnimationFrame(stepC);} };
+function stepC(){ cx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0); cx.clearRect(0,0,innerWidth,innerHeight);
+  parts.forEach(p=>{ p.vy+=.32; p.vx*=.99; p.x+=p.vx; p.y+=p.vy; p.r+=p.vr; p.life++; cx.save(); cx.translate(p.x,p.y); cx.rotate(p.r); cx.fillStyle=p.c;
+    if(p.k==='rect'){ cx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2); }
+    else if(p.k==='star'){ cx.fillStyle='#ffd45a'; cx.font=`${p.s*2}px serif`; cx.fillText('★',-p.s,p.s/2); }
+    else { cx.fillStyle='#f6a5ba'; cx.font=`${p.s*2}px serif`; cx.fillText('♥',-p.s,p.s/2); }
+    cx.restore(); });
+  parts=parts.filter(p=>p.y<innerHeight+40 && p.life<400);
+  if(parts.length) requestAnimationFrame(stepC); else { cRun=false; cx.clearRect(0,0,innerWidth,innerHeight); } }
+
+/* ---------------- cover ---------------- */
+document.getElementById('openBtn').onclick=()=>{ ensureAC(); chime(); document.getElementById('cover').classList.add('open'); document.body.classList.remove('locked'); muteBtn.style.display='block'; setTimeout(()=>confetti(90),500); };
+
+/* ---------------- letter typing ---------------- */
+const LETTER="Happy happy birthday our bebe gurl bunso Yusaaa.. 🎂\n\nWe love you and miss you so much. Can't believe that from Roblox to this, we built something more special. 🎮💙\n\nMiss namin kakulitan mo, kahit super ingay mo at lagi kayo away ni Abe HAHAHA 😭\n\nLove you so much, I'll treasure you both forever. 🤍";
+window.unlockLetter=()=>{ const L=document.getElementById('letter'); if(L.classList.contains('unlocked')) return; L.classList.add('unlocked');
+  const el=document.getElementById('typed'); let i=0; const chars=[...LETTER];
+  const go=()=>{ if(i<=chars.length){ el.textContent=chars.slice(0,i).join(''); i++; setTimeout(go, 32);} else document.getElementById('sign').style.opacity=1; };
+  setTimeout(go, 1600); };
+
+/* ---------------- waiting popup ---------------- */
+const waiting=document.getElementById('waiting'); let waitTimer=null; window.cakeDone=false;
+waiting.querySelector('button').onclick=()=>waiting.classList.remove('show');
+new IntersectionObserver(es=>es.forEach(e=>{ clearTimeout(waitTimer); if(e.isIntersecting && !cakeDone) waitTimer=setTimeout(()=>{ if(!cakeDone) waiting.classList.add('show'); }, 22000); else waiting.classList.remove('show'); }),{threshold:.5}).observe(document.getElementById('cakePage'));
+window.hideWaiting=()=>{ clearTimeout(waitTimer); waiting.classList.remove('show'); };
+</script>
+
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }</script>
+<script type="module" src="cake.js"></script>
+</body>
+</html>
