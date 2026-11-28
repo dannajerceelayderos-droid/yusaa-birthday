@@ -82,7 +82,16 @@ function cherry(x, z, yy = topY + .2) {
   const st = add(g, new THREE.CylinderGeometry(.015, .015, .32, 8), stemM, [.04, .25, 0]); st.rotation.z = -.35;
   cake.add(g); return g;
 }
-[[-1.0, -.55], [1.0, -.55], [-.62, -1.0], [.62, -1.0]].forEach(([x, z]) => cherry(x, z));
+[[-1.05, -.5], [1.05, -.5]].forEach(([x, z]) => cherry(x, z));
+function carnation3d(x, z, col, yy = topY + .16) {
+  const g = new THREE.Group(); g.position.set(x, yy, z);
+  [[.24, 0], [.19, .06], [.13, .11], [.07, .15]].forEach(([r, h], i) => {
+    const m = add(g, wavy(r, .07, 11 + i, .16, .6, i), mat(col, .7), [0, h, 0]); m.rotation.y = i * .5; m.rotation.x = (i % 2 ? .12 : -.1);
+  });
+  add(g, new THREE.SphereGeometry(.08, 12, 10), mat(0x9cc78a, .7), [0, -.05, 0]).scale.set(1, .7, 1);
+  cake.add(g); return g;
+}
+carnation3d(-.62, -1.0, 0xf6a5ba); carnation3d(.62, -1.0, 0xa9cdef); carnation3d(-1.35, 1.25, 0xf6a5ba, .12);
 cherry(1.25, 1.15, .14);
 
 // little stars on the board
@@ -205,11 +214,11 @@ function celebrate() {
   if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; analyser = null; }
   setTimeout(() => { confetti(240); playBirthday(); }, 450);
   unlockLetter(); hop = 1;
-  setTimeout(() => document.getElementById('letterPage').scrollIntoView({ behavior: 'smooth', block: 'center' }), 9500);
+  setTimeout(() => document.getElementById('atchiPage').scrollIntoView({ behavior: 'smooth', block: 'start' }), 9500);
 }
 function relight() {
   done = false; window.cakeDone = false; candles.forEach((c, i) => { c.lit = true; c.life = 1; c.flame.visible = true; c.flame.scale.setScalar(1); dots[i].classList.remove('out'); });
-  micBtn.style.display = 'none'; tapBtn.style.display = ''; statusEl.textContent = 'candles back on! make another wish 🌟'; meter.style.width = '0%';
+  micBtn.textContent = '🎤 blow with mic'; tapBtn.style.display = ''; statusEl.textContent = 'candles back on! make another wish 🌟'; meter.style.width = '0%';
 }
 document.getElementById('againBtn').onclick = () => { if (done) relight(); document.getElementById('cakePage').scrollIntoView({ behavior: 'smooth', block: 'center' }); };
 

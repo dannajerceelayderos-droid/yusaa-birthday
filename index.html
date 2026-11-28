@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>happy birthday, yusaa! 🐰💙</title>
 <meta name="description" content="a little birthday scrapbook for our bebe gurl bunso">
-<meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐰</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -125,12 +124,42 @@ img{display:block;max-width:100%}
 #waiting button{position:absolute; top:-12px; right:-12px; width:32px; height:32px; border-radius:50%; border:none; background:var(--pink-d); color:#fff; font-size:18px; cursor:pointer}
 
 /* ---------- letter ---------- */
-.letter{position:relative; font-family:var(--hand); font-size:27px; line-height:34px; padding:4px 6px 0; min-height:220px}
+.letter{position:relative; font-family:var(--hand); font-size:27px; line-height:34px; padding:4px 6px 60px; min-height:220px}
 .letter p{margin-bottom:34px}
 .letter .sign{text-align:right; color:var(--blue-d); font-weight:700}
 .lock{position:absolute; inset:-8px; display:grid; place-items:center; text-align:center; background:rgba(255,253,247,.72); backdrop-filter:blur(7px); -webkit-backdrop-filter:blur(7px); border-radius:10px; z-index:5; font-family:var(--hand); font-size:24px; font-weight:700; color:var(--blue-d); transition:opacity .8s}
 .unlocked .lock{opacity:0; pointer-events:none}
 .typed{white-space:pre-wrap}
+
+/* ---------- atchi envelope ---------- */
+.envelope{position:relative; width:84%; max-width:340px; aspect-ratio:1.55; margin:104px auto 14px; cursor:pointer; perspective:900px}
+.env-back{position:absolute; inset:0; background:#a9cdef; border-radius:8px; box-shadow:0 10px 22px rgba(40,70,120,.22)}
+.env-paper{position:absolute; left:7%; right:7%; top:7%; height:82%; z-index:2; background:var(--paper); border-radius:4px; padding:12px 10px; font-family:var(--hand); font-size:22px; font-weight:700; color:var(--blue-d); text-align:center; background-image:repeating-linear-gradient(transparent 0 25px, rgba(91,155,213,.25) 25px 26px); transition:transform .8s cubic-bezier(.3,1.3,.5,1) .45s}
+.env-front{position:absolute; inset:0; z-index:3; border-radius:8px; background:#8ec0ea; clip-path:polygon(0 0, 50% 56%, 100% 0, 100% 100%, 0 100%)}
+.env-front::after{content:'to: yusaa 🐰  from: atchi'; position:absolute; left:0; right:0; bottom:12%; text-align:center; font-family:var(--hand); font-size:19px; font-weight:700; color:#fff}
+.env-flap{position:absolute; left:0; right:0; top:0; height:60%; z-index:4; background:#7fb6e6; clip-path:polygon(0 0, 100% 0, 50% 100%); transform-origin:top; transition:transform .6s, z-index 0s .3s}
+.env-seal{position:absolute; left:50%; top:46%; width:58px; margin-left:-29px; margin-top:-34px; z-index:5; transition:opacity .3s, transform .3s; filter:drop-shadow(0 2px 2px rgba(0,0,0,.18))}
+.envelope:not(.open) .env-seal{animation:wiggle 2.4s ease-in-out infinite}
+.envelope.open .env-flap{transform:rotateX(180deg); z-index:1}
+.envelope.open .env-seal{opacity:0; transform:scale(.6)}
+.envelope.open .env-paper{transform:translateY(-52%)}
+.env-hint{font-family:var(--hand); font-size:20px; text-align:center; color:var(--pink-d); font-weight:700}
+.atchi-letter{max-height:0; overflow:hidden; opacity:0; transition:max-height 1.6s ease .8s, opacity .8s .8s; font-family:var(--hand); font-size:23px; line-height:1.3; padding:0 6px; position:relative}
+.atchi-letter.show{max-height:3000px; opacity:1}
+.atchi-letter p{margin-bottom:14px}
+.atchi-letter .hi{font-size:28px; font-weight:700; color:var(--blue-d)}
+.atchi-letter .sign{text-align:right; font-weight:700; color:var(--pink-d); font-size:25px}
+
+.envelope.purple .env-back{background:#dccdf3}
+.envelope.purple .env-front{background:#c7b0ea}
+.envelope.purple .env-flap{background:#b398e0}
+.envelope.purple .env-front::after{content:'to: yusaa 🐰  from: mowm'}
+.envelope.purple .env-paper{color:#7a5cb8; background-image:repeating-linear-gradient(transparent 0 25px, rgba(155,127,209,.28) 25px 26px)}
+.env-hint.purple{color:#8a6bc8}
+.label.purple{background:#9b7fd1; box-shadow:3px 3px 0 #ddd0ef}
+.atchi-letter.purple .sign{color:#8a6bc8}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px) rotate(-2deg)}40%{transform:translateX(8px) rotate(2deg)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+.envelope.shake{animation:shake .5s}
 
 /* ---------- polaroids ---------- */
 .grid{columns:2; column-gap:14px; margin-top:8px}
@@ -193,6 +222,8 @@ footer{text-align:center; font-family:var(--hand); font-size:18px; opacity:.6}
     <div class="tape" style="bottom:22px;right:-24px;transform:rotate(-24deg)"></div>
     <h1>yusaa's birthday scrapbook <span>for our bebe gurl bunso ♡</span></h1>
     <div class="cover-bunny" data-svg="bunny"></div>
+    <div class="sticker" data-svg="bouquet" style="width:96px;left:-30px;bottom:-26px;transform:rotate(-10deg)"></div>
+    <div class="sticker" data-svg="carnationBlue" style="width:60px;right:-18px;top:70px;transform:rotate(16deg)"></div>
     <button class="btn" id="openBtn">open me ✨</button>
     <p class="cover-note">(turn your sound on 🎧)</p>
   </div>
@@ -223,7 +254,8 @@ footer{text-align:center; font-family:var(--hand); font-size:18px; opacity:.6}
     <div class="doodle-note" style="right:22px;top:410px;transform:rotate(-8deg)">our bebe<br>gurl bunso!</div>
     <div class="doodle-note" style="right:22px;top:212px;color:var(--blue-d);font-size:21px;transform:rotate(6deg)">jillian megan<br>day ♡</div>
     <div class="sticker wig" data-svg="headphones" style="width:52px;left:44%;bottom:26px"></div>
-    <div class="sticker twk" data-svg="star" style="width:28px;left:14px;bottom:40px"></div>
+    <div class="sticker" data-svg="lily" style="width:74px;left:8px;bottom:14px"></div>
+    <div class="sticker" data-svg="carnation" style="width:50px;left:64px;bottom:10px;transform:rotate(12deg)"></div>
     <div class="sticker twk" data-svg="star" style="width:24px;left:36%;top:160px;animation-delay:.6s"></div>
     <div class="sticker" data-svg="heart" style="width:30px;right:12px;top:140px;transform:rotate(14deg)"></div>
   </section>
@@ -233,30 +265,66 @@ footer{text-align:center; font-family:var(--hand); font-size:18px; opacity:.6}
     <div class="tape yellow" style="top:-12px;left:30px;transform:rotate(-6deg)"></div>
     <div class="tape" style="top:-12px;right:30px;transform:rotate(5deg)"></div>
     <div class="label">make a wish, yusaa!</div>
-    <p class="sub">3 candles, one from each of us. tap the blow button (fast!) or tap each flame 🌬️</p>
+    <p class="sub">3 candles, one from each of us. blow into your phone to blow them out 🌬️</p>
     <div id="cakeStage"><canvas id="cakeCanvas"></canvas></div>
     <div class="candle-dots" id="dots"><i></i><i></i><i></i></div>
     <div class="status" id="status">close your eyes, make a wish…</div>
     <div class="meter"><i id="meterBar"></i></div>
     <div class="cake-btns">
-      <button class="btn" id="micBtn" style="display:none">🎤 blow with mic</button>
-      <button class="btn" id="tapBtn">blow! 💨</button>
+      <button class="btn" id="micBtn">🎤 blow with mic</button>
+      <button class="btn ghost small" id="tapBtn">no mic? tap here 💨</button>
     </div>
-    <p class="tiny" id="micNote">keep tapping to blow harder, or tap a flame directly.<br>drag to spin the cake 🐰</p>
+    <p class="tiny" id="micNote">your phone will ask to use the mic. say yes! nothing gets recorded 🤫<br>you can also tap the flames, or drag to spin the cake 🐰</p>
     <div class="sticker wig" data-svg="bunny" style="width:62px;left:-10px;top:110px"></div>
-    <div class="sticker twk" data-svg="star" style="width:28px;right:12px;top:150px"></div>
+    <div class="sticker" data-svg="carnationBlue" style="width:52px;right:-6px;top:140px;transform:rotate(14deg)"></div>
+    <div class="sticker" data-svg="lily" style="width:62px;left:-8px;bottom:70px;transform:rotate(-6deg)"></div>
   </section>
 
-  <!-- LETTER -->
-  <section class="page lined reveal" id="letterPage">
-    <div class="tape pink" style="top:-12px;left:50%;margin-left:-48px;transform:rotate(-3deg)"></div>
-    <div class="label pink">a note for you</div>
-    <div class="letter" id="letter">
-      <div class="lock">🔒 blow out the candles<br>to unlock this page</div>
-      <p class="typed" id="typed"></p>
-      <p class="sign" id="sign" style="opacity:0">— love, mowm & atchi 💙🐰</p>
+
+  <!-- ATCHI LETTER -->
+  <section class="page reveal" id="atchiPage">
+    <div class="tape yellow" style="top:-12px;left:40px;transform:rotate(-5deg)"></div>
+    <div class="label">a letter from atchi 💌</div>
+    <div class="envelope" id="envelope" role="button" aria-label="open the letter">
+      <div class="env-back"></div>
+      <div class="env-paper">for my sister<br>from another mother 💙</div>
+      <div class="env-front"></div>
+      <div class="env-flap"></div>
+      <div class="env-seal" data-svg="carnation"></div>
     </div>
-    <div class="sticker" data-svg="heart" style="width:36px;right:16px;top:14px;transform:rotate(10deg)"></div>
+    <p class="env-hint" id="envHint">tap the envelope to open 💌</p>
+    <div class="atchi-letter" id="atchiLetter">
+      <p class="hi">Happy Birthday to my sister from another mother 💙</p>
+      <p>Another year older, and somehow still louder, more chaotic, and more energetic than ever. Honestly, i dont know where you get all that energy. Some days i dont know how i survive you.</p>
+      <p>We fight about everything and nothing and somehow we still end up laughing like nothing happened. But since its your birthday, ill say this once. i wouldnt trade you for anyone.</p>
+      <p>Life is a lot less boring with you in it, and a lot less lonely too. You are the person ill argue with all day and still run to first when something goes wrong.</p>
+      <p>We didnt come from the same mother, but youre family. Annoying, noisy, irreplaceable family.</p>
+      <p>hope this year gives you as much joy as you give everyone around you and a little more patience for me ofc. Happy birthday!</p>
+      <p>Love you, kahit nakakainis ka.</p>
+      <p class="sign">— atchi 💌</p>
+    </div>
+    <div class="sticker" data-svg="lily" style="width:66px;left:-6px;top:90px;transform:rotate(-8deg)"></div>
+    <div class="sticker" data-svg="carnationBlue" style="width:48px;right:4px;top:96px;transform:rotate(12deg)"></div>
+  </section>
+
+  <!-- LETTER (mowm) -->
+  <section class="page reveal" id="letterPage">
+    <div class="tape pink" style="top:-12px;left:50%;margin-left:-48px;transform:rotate(-3deg)"></div>
+    <div class="label purple">a letter from mowm 💜</div>
+    <div class="envelope purple" id="envelope2" role="button" aria-label="open mowm's letter">
+      <div class="env-back"></div>
+      <div class="env-paper">for my bunso,<br>my yusaa 🐰💜</div>
+      <div class="env-front"></div>
+      <div class="env-flap"></div>
+      <div class="env-seal" data-svg="carnation"></div>
+    </div>
+    <p class="env-hint purple" id="envHint2">🔒 blow out the candles first, then tap to open 💜</p>
+    <div class="atchi-letter purple" id="mowmLetter">
+      <p class="typed" id="typed"></p>
+      <p class="sign" id="sign" style="opacity:0">love you always,<br>— mowm 💜🐰</p>
+    </div>
+    <div class="sticker" data-svg="heart" style="width:34px;right:14px;top:16px;transform:rotate(10deg)"></div>
+    <div class="sticker" data-svg="bouquet" style="width:92px;left:-14px;top:84px;transform:rotate(-10deg)"></div>
   </section>
 
   <!-- BURST -->
@@ -271,7 +339,7 @@ footer{text-align:center; font-family:var(--hand); font-size:18px; opacity:.6}
       <figcaption>smile → kiss → pout. the full set 💙</figcaption>
       <div class="tape mint" style="top:-12px;left:-18px;transform:rotate(-30deg)"></div>
     </figure>
-    <div class="sticker twk" data-svg="star" style="width:26px;right:18px;top:20px"></div>
+    <div class="sticker" data-svg="carnation" style="width:46px;right:12px;top:10px;transform:rotate(10deg)"></div>
   </section>
 
   <div id="sections"></div>
@@ -305,6 +373,7 @@ footer{text-align:center; font-family:var(--hand); font-size:18px; opacity:.6}
       <div class="booth-note">04.07.2025<br><br>the whole crew squeezed in one booth. iconic.<br><br>tap the strip to see it big ✨</div>
     </div>
     <div class="sticker wig" data-svg="headphones" style="width:50px;right:18px;bottom:20px"></div>
+    <div class="sticker" data-svg="lily" style="width:70px;right:70px;bottom:6px"></div>
   </section>
 
   <!-- FINALE -->
@@ -317,7 +386,7 @@ footer{text-align:center; font-family:var(--hand); font-size:18px; opacity:.6}
     </figure>
     <h2>happy birthday,<br>yusaa! 🐰💙</h2>
     <p>we love you, bunso. more cafés, more road trips,<br>more pout selfies. always.</p>
-    <div style="width:110px;margin:12px auto" data-svg="bunny" class="wig"></div>
+    <div style="display:flex;justify-content:center;align-items:flex-end;gap:2px;margin:12px auto"><div style="width:80px" data-svg="lily"></div><div style="width:110px" data-svg="bunny" class="wig"></div><div style="width:80px;transform:scaleX(-1)" data-svg="bouquet"></div></div>
     <button class="btn pink small" id="againBtn">blow the candles again 🎂</button>
   </section>
 
@@ -348,6 +417,13 @@ heart:`<svg viewBox="0 0 100 100"><path d="M50 88 C10 60 4 34 22 20 C36 10 48 20
 headphones:`<svg viewBox="0 0 100 100"><g fill="none" stroke="#3b6ea8" stroke-width="7" stroke-linecap="round"><path d="M18 62 V52 a32 32 0 0 1 64 0 V62"/></g><rect x="8" y="54" width="22" height="34" rx="10" fill="#5b9bd5" stroke="#3b6ea8" stroke-width="4"/><rect x="70" y="54" width="22" height="34" rx="10" fill="#5b9bd5" stroke="#3b6ea8" stroke-width="4"/><path d="M40 30 l4-8 m8 6 l2-9 m6 11 l6-6" stroke="#ef8fa8" stroke-width="3" stroke-linecap="round"/></svg>`,
 hat:`<svg viewBox="0 0 84 96"><defs><pattern id="st" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="12" height="12" fill="#fff"/><rect width="6" height="12" fill="#8ec0ea"/></pattern></defs><path d="M42 10 L76 86 Q42 98 8 86Z" fill="url(#st)" stroke="#5b9bd5" stroke-width="3"/><g fill="#5bb8d9">${Array.from({length:9},(_,i)=>`<circle cx="${10+i*8}" cy="${86+Math.sin(i)*2}" r="5.5"/>`).join('')}</g><circle cx="42" cy="9" r="8" fill="#5bb8d9"/></svg>`
 };
+const carnation=(c1='#f6a5ba',c2='#ef8fa8')=>{let p='';for(let L=0;L<3;L++){const n=[11,9,7][L],R=[17,12,7][L],cy=36-L*2;for(let i=0;i<n;i++){const a=i/n*Math.PI*2+L*.3,x=50+Math.cos(a)*R,y=cy+Math.sin(a)*R*.7;p+=`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${11-L*2}" ry="${8-L}" transform="rotate(${(a*57).toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})" fill="${L%2?c2:c1}" stroke="#d9708d" stroke-width="1.6"/>`;}}
+return `<svg viewBox="0 0 100 100"><path d="M50 52 C49 70 51 82 50 98" stroke="#7fae6e" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M50 78 q-14 -4 -20 -14 q14 0 20 10" fill="#9cc78a" stroke="#6f9a5f" stroke-width="1.5"/><path d="M42 48 q8 10 16 0 l-2 8 q-6 5 -12 0z" fill="#9cc78a" stroke="#6f9a5f" stroke-width="1.5"/>${p}</svg>`;};
+const lily=()=>{const bells=[[30,30],[40,40],[51,47],[62,51],[73,52]];let b='';bells.forEach(([x,y],i)=>{b+=`<path d="M${x} ${y-9} q-1 -4 1 -6" stroke="#7fae6e" stroke-width="2" fill="none"/><path d="M${x} ${y-9} q-8 1 -8 10 q2 -2 3.2 0 q1.6 -2 3.2 0 q1.6 -2 3.2 0 q1.6 -2 3.2 0 q1.6 -2 3.2 0 q0 -9 -8 -10z" fill="#fff" stroke="#9fb3c8" stroke-width="1.6" stroke-linejoin="round"/>`;});
+return `<svg viewBox="0 0 100 100"><path d="M20 98 C18 60 30 28 52 24 C66 22 76 30 80 42" stroke="#7fae6e" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M28 98 C10 80 6 52 22 30 C30 54 32 76 28 98z" fill="#a9d196" stroke="#6f9a5f" stroke-width="2"/><path d="M34 98 C52 84 58 66 50 50 C38 64 32 80 34 98z" fill="#bfe0ae" stroke="#6f9a5f" stroke-width="2"/>${b}</svg>`;};
+SVG.carnation=carnation(); SVG.carnationBlue=carnation('#a9cdef','#8ec0ea').replaceAll('#d9708d','#5b9bd5');
+SVG.lily=lily();
+SVG.bouquet=`<svg viewBox="0 0 120 120"><g transform="translate(-6 4) rotate(-18 50 50)">${SVG.lily.replace(/<\/?svg[^>]*>/g,'')}</g><g transform="translate(28 -2) scale(.85)">${SVG.carnation.replace(/<\/?svg[^>]*>/g,'')}</g><g transform="translate(44 18) scale(.7) rotate(14 50 50)">${SVG.carnationBlue.replace(/<\/?svg[^>]*>/g,'')}</g><path d="M52 92 q-12 -10 -14 2 q8 6 14 -2 q12 -10 16 2 q-8 6 -16 -2" fill="#5b9bd5" stroke="#3b6ea8" stroke-width="2"/><path d="M50 94 l-8 18 M54 94 l8 18" stroke="#5b9bd5" stroke-width="4" stroke-linecap="round"/></svg>`;
 document.querySelectorAll('[data-svg]').forEach(el=>el.innerHTML=SVG[el.dataset.svg]);
 
 /* ---------------- photo sections ---------------- */
@@ -381,7 +457,7 @@ SECTIONS.forEach((s,si)=>{
   sec.innerHTML=`<div class="label ${s.color}">${s.title}</div><p class="sub">${s.sub}</p><div class="grid">${
     s.photos.map(([f,c],i)=>`<figure class="pol" style="transform:rotate(${((i*37+si*11)%7-3)*0.9}deg)"><div class="tape ${tapes[(i+si)%4]}" style="transform:rotate(${(i%2?4:-5)}deg)"></div><img class="zoom" loading="lazy" src="img/${f}.jpg" alt="${c}"><figcaption>${c}</figcaption></figure>`).join('')
   }</div>
-  <div class="sticker ${si%2?'wig':'twk'}" data-svg="${['star','heart','headphones','bunny'][si%4]}" style="width:${si%4==3?56:34}px;right:14px;top:16px"></div>`;
+  <div class="sticker ${si%2?'wig':'twk'}" data-svg="${['carnation','lily','carnationBlue','bunny'][si%4]}" style="width:${si%4==3?56:50}px;right:14px;top:8px"></div>`;
   host.appendChild(sec);
 });
 host.querySelectorAll('[data-svg]').forEach(el=>el.innerHTML=SVG[el.dataset.svg]);
@@ -395,9 +471,10 @@ const lb=document.getElementById('lightbox');
 document.addEventListener('click',e=>{ const im=e.target.closest('.zoom, .pol img, .pol'); if(!im) return; const img=im.tagName==='IMG'?im:im.querySelector('img'); lb.querySelector('img').src=img.src; lb.classList.add('show'); });
 lb.addEventListener('click',()=>lb.classList.remove('show'));
 
-/* ---------------- bursts ---------------- */
+/* ---------------- burst ---------------- */
 ['#burst','#burst2'].forEach(id=>{ const imgs=[...document.querySelectorAll(id+' .frames img')], fl=document.querySelector(id+' .flash'); let i=0;
   setInterval(()=>{ imgs[i].classList.remove('on'); i=(i+1)%imgs.length; imgs[i].classList.add('on'); if(i===0){fl.classList.remove('go'); void fl.offsetWidth; fl.classList.add('go');} }, 750); });
+document.querySelectorAll('#burst2 [data-svg], section [data-svg="bunny"]:empty').forEach(el=>el.innerHTML=SVG[el.dataset.svg]);
 
 /* ---------------- audio (melody + chime) ---------------- */
 window.AC=null; let muted=false;
@@ -418,12 +495,13 @@ window.playBirthday=()=>{ // traditional "Happy Birthday" melody (public domain)
 const cv=document.getElementById('confetti'), cx=cv.getContext('2d'); let parts=[], cRun=false;
 function sizeC(){ cv.width=innerWidth*devicePixelRatio; cv.height=innerHeight*devicePixelRatio; } sizeC(); addEventListener('resize',sizeC);
 window.confetti=(n=180)=>{ const cols=['#5b9bd5','#8ec0ea','#f6a5ba','#ffe38a','#cfe8c4','#ddd0ef','#ffffff'];
-  for(let i=0;i<n;i++) parts.push({x:innerWidth*(.15+Math.random()*.7), y:innerHeight*.45, vx:(Math.random()-.5)*12, vy:-Math.random()*15-5, r:Math.random()*Math.PI, vr:(Math.random()-.5)*.3, s:6+Math.random()*7, c:cols[i%cols.length], k:Math.random()<.18?'star':(Math.random()<.2?'heart':'rect'), life:0});
+  for(let i=0;i<n;i++) parts.push({x:innerWidth*(.15+Math.random()*.7), y:innerHeight*.45, vx:(Math.random()-.5)*12, vy:-Math.random()*15-5, r:Math.random()*Math.PI, vr:(Math.random()-.5)*.3, s:6+Math.random()*7, c:cols[i%cols.length], k:Math.random()<.15?'star':(Math.random()<.18?'heart':(Math.random()<.2?'flower':'rect')), life:0});
   if(!cRun){cRun=true; requestAnimationFrame(stepC);} };
 function stepC(){ cx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0); cx.clearRect(0,0,innerWidth,innerHeight);
   parts.forEach(p=>{ p.vy+=.32; p.vx*=.99; p.x+=p.vx; p.y+=p.vy; p.r+=p.vr; p.life++; cx.save(); cx.translate(p.x,p.y); cx.rotate(p.r); cx.fillStyle=p.c;
     if(p.k==='rect'){ cx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2); }
     else if(p.k==='star'){ cx.fillStyle='#ffd45a'; cx.font=`${p.s*2}px serif`; cx.fillText('★',-p.s,p.s/2); }
+    else if(p.k==='flower'){ cx.fillStyle=p.c==='#ffffff'?'#f6a5ba':p.c; cx.font=`${p.s*2.2}px serif`; cx.fillText('✿',-p.s,p.s/2); }
     else { cx.fillStyle='#f6a5ba'; cx.font=`${p.s*2}px serif`; cx.fillText('♥',-p.s,p.s/2); }
     cx.restore(); });
   parts=parts.filter(p=>p.y<innerHeight+40 && p.life<400);
@@ -433,17 +511,28 @@ function stepC(){ cx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0); cx
 document.getElementById('openBtn').onclick=()=>{ ensureAC(); chime(); document.getElementById('cover').classList.add('open'); document.body.classList.remove('locked'); muteBtn.style.display='block'; setTimeout(()=>confetti(90),500); };
 
 /* ---------------- letter typing ---------------- */
-const LETTER="Happy happy birthday our bebe gurl bunso Yusaaa.. 🎂\n\nWe love you and miss you so much. Can't believe that from Roblox to this, we built something more special. 🎮💙\n\nMiss namin kakulitan mo, kahit super ingay mo at lagi kayo away ni Abe HAHAHA 😭\n\nLove you so much, I'll treasure you both forever. 🤍";
-window.unlockLetter=()=>{ const L=document.getElementById('letter'); if(L.classList.contains('unlocked')) return; L.classList.add('unlocked');
-  const el=document.getElementById('typed'); let i=0; const chars=[...LETTER];
-  const go=()=>{ if(i<=chars.length){ el.textContent=chars.slice(0,i).join(''); i++; setTimeout(go, 32);} else document.getElementById('sign').style.opacity=1; };
-  setTimeout(go, 1600); };
+const LETTER="Happy happy birthday, my Yusaa! 🎂💙\n\nMeeting you and your atchi is one of the best things that has ever happened to me. Hanggang ngayon, di pa rin ako makapaniwala na dahil lang sa isang game, makikilala ko ang dalawa sa pinakamagagandang blessings ni Lord sa akin.\n\nI know that whatever happens, I have you, and I'm so grateful for you.\n\nI'm so proud of you for working so hard for your goals. We miss you so much! Sana lagi kang safe at happy diyan, and sana puro magagandang bagay lang ang mangyari sa'yo, kasi deserve mo 'yan.";
+window.letterUnlocked=false;
+window.unlockLetter=()=>{ window.letterUnlocked=true; const env=document.getElementById('envelope2'); if(!env.classList.contains('open')) document.getElementById('envHint2').textContent='unlocked! tap to open 💜'; };
+function typeMowm(){ const el=document.getElementById('typed'); let i=0; const chars=[...LETTER];
+  const go=()=>{ if(i<=chars.length){ el.textContent=chars.slice(0,i).join(''); i++; setTimeout(go, 22);} else document.getElementById('sign').style.opacity=1; };
+  go(); }
+document.getElementById('envelope2').addEventListener('click',e=>{ e.stopPropagation(); const env=e.currentTarget; if(env.classList.contains('open')) return;
+  const hint=document.getElementById('envHint2');
+  if(!window.letterUnlocked){ env.classList.remove('shake'); void env.offsetWidth; env.classList.add('shake'); hint.textContent='🔒 blow out the candles first! 🎂'; return; }
+  env.classList.add('open'); hint.textContent='♥'; ensureAC(); chime(); setTimeout(()=>confetti(70),500);
+  document.getElementById('mowmLetter').classList.add('show'); setTimeout(typeMowm, 1300); });
 
 /* ---------------- waiting popup ---------------- */
 const waiting=document.getElementById('waiting'); let waitTimer=null; window.cakeDone=false;
 waiting.querySelector('button').onclick=()=>waiting.classList.remove('show');
 new IntersectionObserver(es=>es.forEach(e=>{ clearTimeout(waitTimer); if(e.isIntersecting && !cakeDone) waitTimer=setTimeout(()=>{ if(!cakeDone) waiting.classList.add('show'); }, 22000); else waiting.classList.remove('show'); }),{threshold:.5}).observe(document.getElementById('cakePage'));
 window.hideWaiting=()=>{ clearTimeout(waitTimer); waiting.classList.remove('show'); };
+
+/* ---------------- atchi envelope ---------------- */
+document.getElementById('envelope').addEventListener('click',e=>{ e.stopPropagation(); const env=e.currentTarget; if(env.classList.contains('open')) return;
+  env.classList.add('open'); document.getElementById('envHint').textContent='♥'; ensureAC(); chime();
+  setTimeout(()=>confetti(70),500); document.getElementById('atchiLetter').classList.add('show'); });
 </script>
 
 <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }</script>
